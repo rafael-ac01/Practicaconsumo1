@@ -20,14 +20,30 @@ class LibroService {
     return res.data as Map<String, dynamic>;
   }
 
+  //PUT
+  Future<Map<String, dynamic>> actualizar(
+    int id,
+    Map<String, dynamic> body,
+  ) async {
+    final ruta = '${ApiConfig.libros}/$id';
+    final res = await dio.put(
+      ruta,
+      data: body,
+    );
+    return res.data as Map<String, dynamic>;
+  }
+
   // ---------------------------------------------------------------------------
   // TODO 1a (PUT): completen este metodo.
   //   - Ruta: '${ApiConfig.libros}/$id'   (el id es el @PathVariable de Spring)
   //   - Usen dio.put(ruta, data: body)
   //   - Spring Boot responde 200 con el libro actualizado: regresen res.data
   // ---------------------------------------------------------------------------
-  Future<Map<String, dynamic>> actualizar(int id, Map<String, dynamic> body) async {
-    throw UnimplementedError('TODO 1a: falta el PUT en LibroService.actualizar');
+
+  // DELETE /api/libros/{id}  -> 204 (sin JSON)
+  Future<void> eliminar(int id) async {
+    final ruta = '${ApiConfig.libros}/$id';
+    await dio.delete(ruta);
   }
 
   // ---------------------------------------------------------------------------
@@ -36,7 +52,4 @@ class LibroService {
   //   - Usen dio.delete(ruta)
   //   - Spring Boot responde 204 (sin JSON): no hay nada que regresar
   // ---------------------------------------------------------------------------
-  Future<void> eliminar(int id) async {
-    throw UnimplementedError('TODO 1b: falta el DELETE en LibroService.eliminar');
-  }
 }
